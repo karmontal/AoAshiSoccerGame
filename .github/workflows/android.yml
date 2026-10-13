@@ -149,6 +149,7 @@ jobs:
         with:
           name: AoSoccer-apk
           path: build/AoSoccer.apk
+          retention-days: 2
 
       - name: Publish "android-latest" pre-release
         env:
