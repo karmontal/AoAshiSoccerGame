@@ -186,8 +186,10 @@ func _build_modes() -> Control:
 		Config.TEAM_COLORS[0], func() -> void: _choose_mode(SoccerMatch.Mode.TEAM)))
 	row.add_child(_mode_card("SOLO", "You are #9 all match.\nFind space, CALL for the ball.",
 		ACCENT, func() -> void: _choose_mode(SoccerMatch.Mode.SOLO)))
-	row.add_child(_mode_card("CO-OP", "Up to 4 friends on the\nsame Wi-Fi, one player each.",
-		COOP_GREEN, func() -> void: show_page("coop")))
+	# Co-op runs over ENet/UDP, which browsers can't open: the Web build is single-player only.
+	if not OS.has_feature("web"):
+		row.add_child(_mode_card("CO-OP", "Up to 4 friends on the\nsame Wi-Fi, one player each.",
+			COOP_GREEN, func() -> void: show_page("coop")))
 	box.add_child(_button("BACK", func() -> void: show_page("title"), 26, Vector2(240, 60)))
 	return root
 
